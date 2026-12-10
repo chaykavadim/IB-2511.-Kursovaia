@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- Поток событий в консоль: краткий формат без технических деталей -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss} %-5level - %msg%n"/>
+        </Console>
+
+        <!-- Полный журнал выполнения -->
+        <File name="FileAppender" fileName="logs/matrix-calculator.log" append="true">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </File>
+
+        <!-- Отдельный журнал ошибок -->
+        <File name="ErrorFile" fileName="logs/errors.log" append="true">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n%throwable"/>
+        </File>
+    </Appenders>
+
+    <Loggers>
+        <!-- Логгер приложения: в консоль - краткая информация, в файлы - подробно -->
+        <Logger name="com.matrixapp" level="debug" additivity="false">
+            <AppenderRef ref="Console" level="info"/>
+            <AppenderRef ref="FileAppender" level="debug"/>
+            <AppenderRef ref="ErrorFile" level="error"/>
+        </Logger>
+
+        <!-- Корневой логгер -->
+        <Root level="error">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileAppender"/>
+        </Root>
+    </Loggers>
+</Configuration>
